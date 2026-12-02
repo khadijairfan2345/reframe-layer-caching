@@ -1,0 +1,1 @@
+record_final.sh: line 73: python: command not found

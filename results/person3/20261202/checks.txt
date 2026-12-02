@@ -1,0 +1,4 @@
+No Cache r1 vs r2 (determinism, expect 0.0):
+record_final.sh: line 59: python: command not found
+Every-5+skip vs Every-5 (skip changes nothing, expect 0.0):
+record_final.sh: line 60: python: command not found
