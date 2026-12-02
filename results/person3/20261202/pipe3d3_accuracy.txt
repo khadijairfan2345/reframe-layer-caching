@@ -1,1 +1,6 @@
-record_final.sh: line 73: python: command not found
+Traceback (most recent call last):
+  File "/n/home06/apalm/implicit-depth/age_error.py", line 17, in <module>
+    ref_dir, names = frames(sys.argv[1])
+  File "/n/home06/apalm/implicit-depth/age_error.py", line 15, in frames
+    return p, sorted(f for f in os.listdir(p) if f.endswith(".npy"))
+FileNotFoundError: [Errno 2] No such file or directory: 'out_p3_nocache_r1/render/garden_chair'

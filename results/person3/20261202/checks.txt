@@ -1,4 +1,10 @@
 No Cache r1 vs r2 (determinism, expect 0.0):
-record_final.sh: line 59: python: command not found
+Traceback (most recent call last):
+  File "/n/home06/apalm/reframe-layer-caching/results/baseline/compare_runs.py", line 3, in <module>
+    fs = sorted(os.listdir(a)); d = []
+FileNotFoundError: [Errno 2] No such file or directory: 'out_p3_nocache_r1/render/garden_chair'
 Every-5+skip vs Every-5 (skip changes nothing, expect 0.0):
-record_final.sh: line 60: python: command not found
+Traceback (most recent call last):
+  File "/n/home06/apalm/reframe-layer-caching/results/baseline/compare_runs.py", line 3, in <module>
+    fs = sorted(os.listdir(a)); d = []
+FileNotFoundError: [Errno 2] No such file or directory: 'out_p3_every5_r1/render/garden_chair'

@@ -18,3 +18,13 @@ NVIDIA A100-SXM4-40GB, 40960 MiB, 610.57.04
 record_final.sh: line 23: python: command not found
 team repo: 8f18620d3dc00e34047f7d37fd91b6a2aa90af40
 implicit-depth: faf936df8bb4bfea3e39603bed3cb9e6c8b5e99c
+seeded from Person 2 runs of 2026-11-22 (A100 MIG 3g.20gb), Wed Dec  2 09:31:41 EST 2026
+===== Wed Dec  2 09:31:41 EST 2026
+holygpu7c26201.rc.fas.harvard.edu
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-740e79b6-e135-4d57-9f25-c5a8399871df)
+  MIG 3g.20gb     Device  0: (UUID: MIG-250bc972-7bb0-5cb3-a6e6-e54a0fa3227f)
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-40GB, 40960 MiB, 610.57.04
+torch 1.10.0 cuda 11.3
+team repo: fdb0499ea068046a5c0d85901c74b28109372671
+implicit-depth: faf936df8bb4bfea3e39603bed3cb9e6c8b5e99c
