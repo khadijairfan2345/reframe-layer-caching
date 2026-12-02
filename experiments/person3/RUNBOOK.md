@@ -4,6 +4,20 @@ Goal: one clean, repeated run of every policy on the same GPU, with timing (p95/
 
 Total time: about 2.5 h if the setup already exists in the account you use, about 3.5 h if you set it up from scratch.
 
+## Quick morning run (Annika, Cannon, about 40 min)
+
+This runs G = 4 and computes FLIP for every method by reusing the Nov 22 runs, then pushes the results. Only about 3 minutes need the GPU.
+
+```bash
+salloc -p gpu_test --gres=gpu:1 -t 0-01:30 --mem=32G -c 4
+module load Mambaforge/23.11.0-fasrc01 && mamba activate binarydepth
+cd ~/reframe-layer-caching && git pull && cd ~/implicit-depth
+cp ~/reframe-layer-caching/experiments/person3/*.sh ~/reframe-layer-caching/experiments/person3/*.py .
+bash morning.sh
+```
+
+It warns if the GPU isn't the same MIG 3g.20gb slice as Nov 22. The results land in the repo at `results/person3/<date>/`. The full re-run with 3 repeats of everything (below) is for the report.
+
 ## Files
 
 From this kit (copy into `~/implicit-depth` on Cannon):
@@ -13,6 +27,8 @@ From this kit (copy into `~/implicit-depth` on Cannon):
 | `record_final.sh` | The whole experiment set: 11 policies x 3 repeats, correctness checks, mask error, composites for FLIP. Resumable. |
 | `time_parts_mem.py` | Runs `time_parts.py` unchanged and saves peak GPU memory to `mem.json`. |
 | `evaluate.py` | Final tables, prediction check, FLIP, memory, figures. |
+| `seed_from_p2.sh` | Reuses Person 2's Nov 22 runs so only missing runs execute. |
+| `morning.sh` | The quick run above: seed, pipe3d-4, FLIP for all, tables, push. |
 | `RUNBOOK.md` | This file. |
 
 From the team repo (copy into `~/implicit-depth`): `experiments/time_parts.py`, `experiments/age_error.py`, `experiments/patch_pipeline.py`, `experiments/patch_skipunused.py`, `experiments/patch_pipe3d.py`. The script also uses `results/baseline/compare_runs.py` in place.
@@ -61,7 +77,7 @@ python $B/patch_fixes2.py
 ```bash
 cd ~/reframe-layer-caching && git pull && cd ~/implicit-depth
 cp ~/reframe-layer-caching/experiments/{time_parts.py,age_error.py,patch_pipeline.py,patch_skipunused.py,patch_pipe3d.py} .
-# from your laptop, copy this kit:  scp person3_kit/* <you>@login.rc.fas.harvard.edu:~/implicit-depth/
+cp ~/reframe-layer-caching/experiments/person3/{record_final.sh,time_parts_mem.py,evaluate.py,seed_from_p2.sh} .
 python patch_pipeline.py      # each patch prints "already patched" if it was applied before: fine
 python patch_skipunused.py
 python patch_pipe3d.py
