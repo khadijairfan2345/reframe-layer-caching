@@ -1,0 +1,5 @@
+refresh frame R (No Cache mean)                  107.27 ms
+cached frame, unused 3D work kept (Every-5)      80.16 ms
+cached frame, unused 3D work skipped (+skip)     9.71 ms
+refresh work spread by pipe3d = R - cached(skip) 97.55 ms
+model: Every-N mean = (R + (N-1) c) / N, worst = R;  pipe-G frame = c + (R - c) / G
